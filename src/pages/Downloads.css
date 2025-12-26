@@ -1,0 +1,154 @@
+/* Downloads Page Styles */
+
+.downloads-page {
+    animation: fadeIn var(--transition-normal);
+}
+
+/* Stats */
+.download-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--bg-elevated);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+}
+
+.stat-card svg {
+    color: var(--accent-primary);
+}
+
+.stat-card>div {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+}
+
+.stat-label {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+}
+
+/* Downloads List */
+.downloads-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.download-item {
+    padding: var(--space-4);
+}
+
+.download-info {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
+}
+
+.download-info>svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.status-completed {
+    color: var(--color-success);
+}
+
+.status-failed {
+    color: var(--color-error);
+}
+
+.status-downloading {
+    color: var(--accent-primary);
+    animation: pulse 1s infinite;
+}
+
+.status-paused {
+    color: var(--color-warning);
+}
+
+.status-pending {
+    color: var(--text-secondary);
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.download-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.download-title {
+    font-weight: var(--font-weight-medium);
+    margin-bottom: var(--space-1);
+}
+
+.download-meta {
+    font-size: var(--font-size-sm);
+    color: var(--text-secondary);
+}
+
+.download-progress {
+    margin-bottom: var(--space-3);
+}
+
+.download-progress .progress-bar {
+    height: 6px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.download-progress .progress-bar-fill {
+    height: 100%;
+    background: var(--accent-primary);
+    border-radius: var(--radius-full);
+    transition: width 0.3s;
+}
+
+.download-actions {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .download-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .download-actions {
+        flex-direction: column;
+    }
+
+    .download-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
